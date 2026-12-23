@@ -1,0 +1,12 @@
+maxdisp:192
+dataset:drivingstereo
+datapath:../Datasets/DrivingStereo
+datapath_another:../SceneFlow/kitti12
+testlist:filenames/drivingstereo/drivingstereo_cloudy_full_sub10.txt
+test_batch_size:4
+num_workers:8
+logdir:log_test_2026/cloudy/2026-04-15_16-29-47
+loadckpt:log_train_2026/2026-04-03_20-40-19/checkpoint_000004.ckpt
+cuda:True
+visual:True
+

@@ -1,0 +1,114 @@
+import os
+import random
+from torch.utils.data import Dataset
+from PIL import Image
+import numpy as np
+from datasets.data_io import get_transform, read_all_lines, pfm_imread
+from datasets.data_utils import SparseFlowAugmentor
+
+
+class ETH3DKITTIAUGDataset(Dataset):
+    def __init__(self, datapath, list_filename, training, gray=True, crop_size=(288,576)):
+        self.datapath = datapath
+        self.left_filenames, self.right_filenames, self.disp_filenames = self.load_path(list_filename)
+        self.training = training
+        self.gray = gray
+        self.aug = SparseFlowAugmentor(crop_size=crop_size)
+
+    def load_path(self, list_filename):
+        lines = read_all_lines(list_filename)
+        splits = [line.split() for line in lines]
+        left_images = [x[0] for x in splits]
+        right_images = [x[1] for x in splits]
+        disp_images = [x[2] for x in splits]
+        return left_images, right_images, disp_images
+
+    def load_image_eth(self, filename):
+        return Image.open(filename).convert('RGB')
+
+    def load_disp_eth(self, filename):
+        data, scale = pfm_imread(filename)
+        data = np.ascontiguousarray(data, dtype=np.float32)
+        return data
+    
+    def load_image_kitti(self, filename):
+        if self.gray:
+            return Image.open(filename).convert('L').convert('RGB')
+        else:
+            return Image.open(filename).convert('RGB')
+
+    def load_disp_kitti(self, filename):
+        data = Image.open(filename)
+        data = np.array(data, dtype=np.float32) / 256.
+        return data
+
+    def __len__(self):
+        return len(self.left_filenames)
+
+    def __getitem__(self, index):
+        if self.left_filenames[index].split('/')[0]=="training":
+            left_img = self.load_image_kitti(os.path.join(self.datapath, self.left_filenames[index]))
+            right_img = self.load_image_kitti(os.path.join(self.datapath, self.right_filenames[index]))
+            disparity = self.load_disp_kitti(os.path.join(self.datapath, self.disp_filenames[index]))
+        else:
+            left_img = self.load_image_eth(os.path.join(self.datapath, self.left_filenames[index]))
+            right_img = self.load_image_eth(os.path.join(self.datapath, self.right_filenames[index]))
+            disparity = self.load_disp_eth(os.path.join(self.datapath, self.disp_filenames[index]))
+
+
+        if self.training:
+            w, h = left_img.size
+
+            x1 = 0
+            if self.left_filenames[index].split('/')[0]=="training":
+                if  random.randint(0, 10) >= int(8):
+                    y1 = 0
+                else:
+                    y1 = int(0.2 * h)
+            else:
+                y1 = 0
+
+            # # random crop
+            left_img = left_img.crop((x1, y1, x1 + w, h))
+            right_img = right_img.crop((x1, y1, x1 + w, h))
+            disparity = disparity[y1:h, x1:x1 + w]
+            valid = (disparity>0) & (disparity<512)
+
+            
+            disparity = np.stack([disparity,np.zeros_like(disparity)], axis=-1)
+            disparity[~valid] = 0
+
+            left_img,right_img,disparity,valid = self.aug(left_img,right_img,disparity,valid)
+
+            disparity = disparity[...,0].astype(np.float32)
+            disparity[~valid] = 0
+
+            # to tensor, normalize
+            processed = get_transform()
+            left_img = processed(left_img)
+            right_img = processed(right_img)
+
+            return {"left": left_img,
+                    "right": right_img,
+                    "disparity": disparity}
+        else:
+            w, h = left_img.size
+
+            processed = get_transform()
+            left_img = processed(left_img).numpy()
+            right_img = processed(right_img).numpy()
+
+            top_pad = (32-h%32)%32
+            right_pad = (32-w%32)%32
+
+            left_img = np.lib.pad(left_img, ((0, 0), (top_pad, 0), (0, right_pad)), mode='constant', constant_values=0)
+            right_img = np.lib.pad(right_img, ((0, 0), (top_pad, 0), (0, right_pad)), mode='constant', constant_values=0)
+            assert len(disparity.shape)==2 
+            disparity = np.lib.pad(disparity, ((top_pad, 0), (0, right_pad)), mode='constant', constant_values=0)
+        
+            return {"left": left_img,
+                    "right": right_img,
+                    "disparity": disparity,
+                    "top_pad": top_pad,
+                    "right_pad": right_pad,
+                    "left_filename": self.left_filenames[index]}

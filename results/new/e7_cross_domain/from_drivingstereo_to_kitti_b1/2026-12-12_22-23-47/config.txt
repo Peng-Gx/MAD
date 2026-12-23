@@ -1,0 +1,12 @@
+maxdisp:192
+dataset:kitti
+datapath:data/datasets/SceneFlow/kitti15
+datapath_another:data/datasets/SceneFlow/kitti12
+testlist:./data/filenames/kitti1215/kitti15_train_all.txt
+test_batch_size:1
+num_workers:8
+logdir:./results/new/e7_cross_domain/from_drivingstereo_to_kitti_b1/2026-12-12_22-23-47
+loadckpt:./checkpoints/runs/2026-04-14_16-34-37/checkpoint_000009.ckpt
+cuda:True
+visual:False
+

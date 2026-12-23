@@ -1,0 +1,11 @@
+torch>=1.10
+torchvision>=0.11
+numpy>=1.21
+opencv-python>=4.5
+Pillow>=8.0
+tqdm
+tensorboardX
+matplotlib
+ruamel.yaml
+scikit-image
+timm

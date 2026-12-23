@@ -1,0 +1,12 @@
+maxdisp:192
+dataset:cityscapes
+datapath:data/datasets/Datasets/Cityscapes
+datapath_another:data/datasets/SceneFlow/kitti12
+testlist:./data/filenames/cityscapes/cityscapes_test_2025-03-03.txt
+test_batch_size:4
+num_workers:4
+logdir:./results/new/e12_dual_generalization/cityscapes/2026-12-14_18-00-10
+loadckpt:./runs_new/phase2b2/dual_cityscapes/checkpoint_000000.ckpt
+cuda:True
+visual:False
+

@@ -1,0 +1,12 @@
+maxdisp:192
+dataset:drivingstereo
+datapath:./../../Datasets/DrivingStereo
+datapath_another:data/datasets/SceneFlow/kitti12
+testlist:./data/filenames/drivingstereo/drivingstereo_test_full_test.txt
+test_batch_size:4
+num_workers:8
+logdir:./results/new/e7_cross_domain/from_drivingstereo/to_drivingstereo/2026-12-12_21-42-25
+loadckpt:./checkpoints/runs/2026-04-14_16-34-37/checkpoint_000009.ckpt
+cuda:True
+visual:False
+

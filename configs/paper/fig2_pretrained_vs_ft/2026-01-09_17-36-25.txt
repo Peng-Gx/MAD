@@ -1,0 +1,12 @@
+maxdisp:192
+dataset:kitti
+datapath:../SceneFlow/kitti15
+datapath_another:../sub_sceneflow
+testlist:filenames/kitti15_val.txt
+test_batch_size:1
+num_workers:8
+logdir:log_test_2026/2026-01-09_17-36-25
+loadckpt:pretrained_model/psmnet_pretrained_sceneflow_new.tar
+cuda:True
+visual:True
+

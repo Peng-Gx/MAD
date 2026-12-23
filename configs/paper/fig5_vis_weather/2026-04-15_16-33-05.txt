@@ -1,0 +1,12 @@
+maxdisp:192
+dataset:drivingstereo
+datapath:../Datasets/DrivingStereo
+datapath_another:../SceneFlow/kitti12
+testlist:filenames/drivingstereo/drivingstereo_rainy_full_sub10.txt
+test_batch_size:4
+num_workers:8
+logdir:log_test_2026/rainy/2026-04-15_16-33-05
+loadckpt:pretrained_model/gwcnet_g_sf_checkpoint_000015.ckpt
+cuda:True
+visual:True
+

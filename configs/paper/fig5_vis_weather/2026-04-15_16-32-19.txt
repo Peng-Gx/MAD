@@ -1,0 +1,12 @@
+maxdisp:192
+dataset:drivingstereo
+datapath:../Datasets/DrivingStereo
+datapath_another:../SceneFlow/kitti12
+testlist:filenames/drivingstereo/drivingstereo_foggy_full_sub10.txt
+test_batch_size:4
+num_workers:8
+logdir:log_test_2026/foggy/2026-04-15_16-32-19
+loadckpt:log_train_2026/2026-04-03_20-31-18/checkpoint_000005.ckpt
+cuda:True
+visual:True
+

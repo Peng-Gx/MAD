@@ -1,0 +1,12 @@
+maxdisp:192
+dataset:sceneflow_dual
+datapath:../SceneFlow
+datapath_another:../sub_sceneflow
+testlist:filenames/sub_sceneflow_dual_test_sub10.txt
+test_batch_size:1
+num_workers:8
+logdir:log_test_2026/2026-03-19_16-46-23
+loadckpt:pretrained_model/psmnet_pretrained_sceneflow_new.tar
+cuda:True
+visual:True
+

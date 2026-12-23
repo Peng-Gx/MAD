@@ -1,0 +1,12 @@
+maxdisp:192
+dataset:kitti
+datapath:../SceneFlow/kitti15
+datapath_another:../SceneFlow/kitti12
+testlist:filenames/kitti1215/kitti15_train_all.txt
+test_batch_size:4
+num_workers:8
+logdir:log_test_2026/2026-04-15_02-25-46
+loadckpt:log_train_2026/2026-04-14_16-40-41/checkpoint_000001.ckpt
+cuda:True
+visual:False
+

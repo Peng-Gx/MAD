@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+*.ckpt
+*.pth
+*.tar
+runs/
+logs/
+data/datasets/
+.DS_Store

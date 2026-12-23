@@ -1,0 +1,12 @@
+maxdisp:192
+dataset:drivingstereo
+datapath:data/datasets/Datasets/DrivingStereo
+datapath_another:data/datasets/SceneFlow/kitti12
+testlist:./data/splits/drivingstereo_foggy_test20.txt
+test_batch_size:4
+num_workers:4
+logdir:./results/new/e8_weather_heldout/foggy_ours_best/2026-12-15_10-19-07
+loadckpt:./runs_new/phase2b1/weather_foggy_ft_only/checkpoint_000004.ckpt
+cuda:True
+visual:False
+

@@ -1,0 +1,12 @@
+maxdisp:192
+dataset:kitti
+datapath:data/datasets/SceneFlow/kitti15
+datapath_another:data/datasets/SceneFlow/kitti12
+testlist:./data/splits/kitti15_eval30.txt
+test_batch_size:4
+num_workers:4
+logdir:./results/new/e6_heldout/gwcnet_baseline/2026-12-13_22-55-22
+loadckpt:./runs_new/phase2b1/heldout_gwcnet_baseline/checkpoint_000009.ckpt
+cuda:True
+visual:False
+
